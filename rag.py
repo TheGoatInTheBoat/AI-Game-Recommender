@@ -127,8 +127,11 @@ def main():
             print(f"Retrieval-only fallback: {candidates[0]['name']}")
     else:
         #print(prompt)
-        print("List of games to recommend: ")
-        for ele in res:
+        print("Top game to play: ")
+        print(res[0]["name"])
+        print()
+        print("Other games to try: ")
+        for ele in res[1:]:
             print(ele["name"])
 
 
