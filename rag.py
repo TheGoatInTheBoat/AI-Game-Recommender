@@ -68,7 +68,7 @@ def build_prompt(catalog, history, candidates):
         'Answer with JSON only: {"appid": 0, "evidence": ["..."], "reason": "..."}\n\n'
         f"PLAY HISTORY:\n{json.dumps(played, ensure_ascii=False)}\n\n"
         f"CANDIDATES:\n{json.dumps(candidates, ensure_ascii=False)}\n"
-    )
+    ), candidates
 
 
 def check_reply(text, candidates):
@@ -111,7 +111,7 @@ def main():
     with open("steamMetadata.json", encoding="utf-8") as f:
         catalog = {g["appid"]: g for g in json.load(f)}
     candidates = retrieve(catalog, HISTORY)
-    prompt = build_prompt(catalog, HISTORY, candidates)
+    prompt, res = build_prompt(catalog, HISTORY, candidates)
 
     if len(sys.argv) == 3 and sys.argv[1] == "--reply":
         try:
@@ -126,7 +126,10 @@ def main():
             print(f"LLM answer unusable: {error}")
             print(f"Retrieval-only fallback: {candidates[0]['name']}")
     else:
-        print(prompt)
+        #print(prompt)
+        print("List of games to recommend: ")
+        for ele in res:
+            print(ele["name"])
 
 
 if __name__ == "__main__":
